@@ -21,7 +21,7 @@ data class Atividade(
     @Column(nullable = false, length = 500)
     var descricao: String,
 
-    @Column(nullable = false)
+    @Column(name = "horas_de_servico", nullable = false)
     var horasDeServico: Long,
 )
 

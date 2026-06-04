@@ -18,15 +18,15 @@ data class EquipeTecnica(
     @Column(nullable = false, length = 120)
     var nome: String,
 
-    @Column(nullable = false)
+    @Column(name = "horario_inicio", nullable = false)
     var horarioInicio: LocalTime,
 
-    @Column(nullable = false)
+    @Column(name = "horario_final", nullable = false)
     var horarioFinal: LocalTime,
 
-    @Column(nullable = false)
+    @Column(name = "intervalo_inicio", nullable = false)
     var intervaloInicio: LocalTime,
 
-    @Column(nullable = false)
+    @Column(name = "intervalo_final", nullable = false)
     var intervaloFinal: LocalTime,
 )

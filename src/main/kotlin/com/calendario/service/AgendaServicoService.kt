@@ -25,10 +25,10 @@ class AgendaServicoService(
         return agendaServicoRepository.save(agendaServico)
     }
 
-    private fun verificarDisponibilidade(): Boolean{
-
-
-    }
+//    private fun verificarDisponibilidade(): Boolean{
+//
+//
+//    }
 
     fun atualizar(id: Long, agendaServicoAtualizada: AgendaServico): AgendaServico {
         val agendaExistente = buscarPorId(id)
@@ -45,9 +45,9 @@ class AgendaServicoService(
         return agendaServicoRepository.save(agendaExistente)
     }
 
-    fun findByDia(dia: ){
-
-    }
+//    fun findByDia(dia: ){
+//
+//    }
 
     fun deletar(id: Long) {
         val agendaExistente = buscarPorId(id)
