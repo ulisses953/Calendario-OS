@@ -10,11 +10,12 @@ import jakarta.persistence.JoinColumn
 import jakarta.persistence.ManyToOne
 import jakarta.persistence.Table
 import java.math.BigDecimal
+import java.time.LocalDate
 import java.time.LocalDateTime
 
 @Entity
 @Table(name = "agenda_servico")
-data class AgendaServico(
+class AgendaServico(
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     var id: Long? = null,
@@ -26,6 +27,9 @@ data class AgendaServico(
     @ManyToOne(fetch = FetchType.LAZY, optional = false)
     @JoinColumn(name = "equipe_tecnica_id", nullable = false)
     var equipeTecnica: EquipeTecnica,
+
+    @Column(nullable = false)
+    var dia: LocalDate = LocalDate.now(),
 
     @Column(nullable = false)
     var horaInicial: LocalDateTime,

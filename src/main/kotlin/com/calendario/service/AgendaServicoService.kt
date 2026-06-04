@@ -17,8 +17,18 @@ class AgendaServicoService(
             ResponseStatusException(HttpStatus.NOT_FOUND, "Agenda de servico nao encontrada para id=$id")
         }
 
-    fun criar(agendaServico: AgendaServico): AgendaServico =
-        agendaServicoRepository.save(agendaServico)
+    fun criar(agendaServico: AgendaServico): AgendaServico {
+        var horas = agendaServico.atividade.horasDeServico
+
+        agendaServico.horaFinal = agendaServico.horaInicial.plusHours(horas)
+
+        return agendaServicoRepository.save(agendaServico)
+    }
+
+    private fun verificarDisponibilidade(): Boolean{
+
+
+    }
 
     fun atualizar(id: Long, agendaServicoAtualizada: AgendaServico): AgendaServico {
         val agendaExistente = buscarPorId(id)
@@ -33,6 +43,10 @@ class AgendaServicoService(
         agendaExistente.criador = agendaServicoAtualizada.criador
 
         return agendaServicoRepository.save(agendaExistente)
+    }
+
+    fun findByDia(dia: ){
+
     }
 
     fun deletar(id: Long) {
