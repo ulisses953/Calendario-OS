@@ -26,3 +26,4 @@ data class DTOAgendaServicoRequest (
         var osCodigo: String,
         var criador: String
 )
+
